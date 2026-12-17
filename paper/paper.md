@@ -1,5 +1,5 @@
 ---
-title: 'BH26DE report: Impact pathways for research data services (Arbeitstitel)'
+title: 'Impact pathways for research data services & activities'
 title_short: 'BH26DE: Impact Pathways'
 tags:
   - impact assessment
@@ -119,45 +119,13 @@ In parallel, we developed the interview guide as an AI skill, a folder of instru
 
 A pathway file has three blocks. `service_activity_metadata` describes the service or activity: title, category, type, description, target audience, and identifier, language and licence of the entry itself. `assessment_context` records the infrastructure, research domain, the purpose of the assessment, its timing (before, during or after the service or activity), the key actors and the stakeholder groups. `pathway` holds the five stages, each as a list of entries (Figure 1).
 
-```mermaid
-flowchart TB
-    subgraph file["Impact pathway (one file per service or activity)"]
-        direction LR
-        meta["<span style='font-size:20px'><b>service_activity_metadata</b></span><br/><b>title</b><br/><b>category</b><br/><b>type</b><br/><b>description</b><br/><b>target_audience</b><br/><b>language</b><br/>license"]
-        ctx["<span style='font-size:20px'><b>assessment_context</b></span><br/>infrastructure<br/>domain<br/>purpose<br/>timing<br/>key_actors<br/>stakeholders"]
-    end
-
-    subgraph pathway["pathway: at least one entry per stage"]
-        direction LR
-        IN["<span style='font-size:20px'><b>Inputs</b></span><br/><b>description</b><br/><b>kind</b>"] --> ACT["<span style='font-size:20px'><b>Activities</b></span><br/><b>description</b><br/>indicators<br/>evidence"]
-        ACT --> OUT["<span style='font-size:20px'><b>Outputs</b></span><br/><b>description</b><br/><b>output_kinds</b><br/>indicators<br/>evidence"]
-        OUT --> OC["<span style='font-size:20px'><b>Outcomes</b></span><br/><b>description</b><br/>change_in<br/>impact_area<br/>indicators<br/>evidence"]
-        OC --> IM["<span style='font-size:20px'><b>Impacts</b></span><br/><b>description</b><br/>impact_area<br/>timeframe<br/>indicators<br/>evidence"]
-    end
-
-    subgraph measure["optional on activities, outputs, outcomes and impacts"]
-        direction LR
-        EV["<span style='font-size:20px'><b>Evidence</b></span><br/><b>description</b><br/>type<br/>link<br/>indicator_ref<br/>data_source<br/>collection_method<br/>availability<br/>effort<br/>limitations"] -- indicator_ref --> IND["<span style='font-size:20px'><b>Indicator</b></span><br/><b>name</b><br/><b>type</b><br/>unit<br/>limitations<br/>catalog_ref"]
-    end
-
-    file ~~~ pathway
-    pathway -.-> measure
-
-    classDef stage fill:#0B6E6D,stroke:#0B6E6D,color:#F6F5EF
-    classDef block fill:#E4E6E1,stroke:#5C686D,color:#1F2D33
-    classDef obj fill:#F6F5EF,stroke:#A85E1A,color:#1F2D33
-    class IN,ACT,OUT,OC,IM stage
-    class meta,ctx block
-    class IND,EV obj
-```
-
-Figure: The impact pathway schema at a glance. Required fields are shown in bold. Every entry on a stage also has an `id`, and `contributes_to` links it to entries of the next stage.
+![The impact pathway schema at a glance. Required fields are shown in bold. Every entry on a stage also has an `id`, and `contributes_to` links it to entries of the next stage.](figures/schema_overview.png)
 
 Every stage needs at least one entry, so each example covers the whole chain. Entries are linked to the next stage with `contributes_to`; without a link, an entry counts as contributing to every entry of the next stage.
 
 Both challenges are built into the schema. To capture the different rhythms, `category` is chosen first and `type` must belong to it. Each of the 24 types is assigned a fixed frequnecy (one-off, recurring or continuous), which is defined in the value list and does not need to be entered by users. For example, `regular_training_course` is recurring, `community_event` is one-off and `repository` is continuous. For the different forms of output, each output lists one or more `output_kinds`: people, artifacts or relationships. For outcomes and impacts, the schema also provides an optional field to assign them to one of the nine ELIXIR impact areas.
 
-The complete list of fields with their descriptions and allowed values is available in the repository (https://github.com/IPK-BIT/impact-pathway-interview#schema-fields-version-011).
+The complete list of fields with their descriptions and allowed values is available in the README of the skill repository [@citesAsRecommendedReading:ImpactPathwayInterview2026].
 
 ## Indicators and Evidence
 
@@ -199,7 +167,7 @@ The examples give a first picture of how pathways are written in practice. Of 33
 
 ## AI-guided Interview
 
-The Claude skill `impact-pathway-interview` (https://github.com/IPK-BIT/impact-pathway-interview) interviews a person about their service or activity and builds a pathway from input to impact. It asks one question at a time, explains each field in plain words, offers allowed values and its own suggestions as a numbered checklist with a machine-readable block that chat clients can render as checkboxes, and suggests indicators and evidence based on the collected examples, naming the example each suggestion comes from. The skill can also check a filled template or YAML file, or start from a desired impact and look for services that could achieve it.
+The Claude skill `impact-pathway-interview` [@citesAsRecommendedReading:ImpactPathwayInterview2026] interviews a person about their service or activity and builds a pathway from input to impact. It asks one question at a time, explains each field in plain words, offers allowed values and its own suggestions as a numbered checklist with a machine-readable block that chat clients can render as checkboxes, and suggests indicators and evidence based on the collected examples, naming the example each suggestion comes from. The skill can also check a filled template or YAML file, or start from a desired impact and look for services that could achieve it.
 
 ## Interactive Editor
 
@@ -207,11 +175,11 @@ To further improve ease of use when working with impact pathways, an interactive
 
 ![The Impact Pathway Editor with the summer school example. The graph shows the five stages from inputs to impacts; the selected impact is edited in the side panel on the right.](figures/editor_overview.png)
 
-The editor also comes with a built-in LLM assistant which has the skill pre-loaded and can interact with the impact pathway in the editor in real time via tool calls (Figure 3), allowing users to create, review or improve impact pathways through a combination of LLM-assisted and manual interactions. Users can configure the LLM provider, model, maximum response length and thinking behavior. A deployment of the editor is hosted in the de.NBI Cloud at https://scorpion.bi.denbi.de/impact-pathway/, with the de.NBI inference API (https://llm.bi.denbi.de/) as the pre-configured LLM provider. Users can also provide their own API key for Anthropic or the GWDG Academic Cloud, use a local model via Ollama or LM Studio, or connect any other OpenAI-compatible LLM server. For users who prefer to interact with an LLM outside of the editor, a Copy & Paste mode is available. It copies the skill and the current impact pathway to the clipboard, to be pasted into an external LLM interface, and instructs the model there to include a YAML representation of the impact pathway in its response. The user can then paste the response back into the editor, which parses the YAML and updates the view.
+The editor also comes with a built-in LLM assistant which has the skill pre-loaded and can interact with the impact pathway in the editor in real time via tool calls (Figure 3), allowing users to create, review or improve impact pathways through a combination of LLM-assisted and manual interactions. Users can configure the LLM provider, model, maximum response length and thinking behavior. A deployment of the editor is hosted in the de.NBI Cloud [@linksTo:ImpactPathwayEditorDeNBI], with the de.NBI inference API [@linksTo:DeNBILLM] as the pre-configured LLM provider. Users can also provide their own API key for Anthropic or the GWDG Academic Cloud, use a local model via Ollama or LM Studio, or connect any other OpenAI-compatible LLM server. For users who prefer to interact with an LLM outside of the editor, a Copy & Paste mode is available. It copies the skill and the current impact pathway to the clipboard, to be pasted into an external LLM interface, and instructs the model there to include a YAML representation of the impact pathway in its response. The user can then paste the response back into the editor, which parses the YAML and updates the view.
 
 ![Check tab and assistant of the Impact Pathway Editor. Left: errors, warnings and hints from validating the pathway. Right: the assistant offers outputs from the collected examples as options and adds the selected one to the graph via a tool call.](figures/editor_check_assistant.png)
 
-In addition to the the hosted deployment, users can also self-host the editor or run it offline on their local computer without a backend. The repository at https://github.com/IPK-BIT/impact-pathway-editor generates on every release a Docker image, which can be configured with a custom LLM backend, and a fully self-contained HTML file, which can be downloaded and opened locally without any external dependencies. In the latter case, users need to provide an API key or a local model, or use the Copy & Paste mode. The latest release can also be used online without a provided assistant at https://ipk-bit.github.io/impact-pathway-editor/.
+In addition to the the hosted deployment, users can also self-host the editor or run it offline on their local computer without a backend. The repository of the editor [@citesAsRecommendedReading:ImpactPathwayEditor2026] generates on every release a Docker image, which can be configured with a custom LLM backend, and a fully self-contained HTML file, which can be downloaded and opened locally without any external dependencies. In the latter case, users need to provide an API key or a local model, or use the Copy & Paste mode. The latest release can also be used online without a provided assistant on GitHub Pages [@linksTo:ImpactPathwayEditorPages].
 
 <!-- Die beiden Abbildungen liegen als paper/figures/editor_overview.png und paper/figures/editor_check_assistant.png im GitHub-Repo des Papers. -->
 
@@ -243,7 +211,9 @@ By providing a common structure rather than fixed indicators, the approach aims 
 
 ## Acknowledgements
 
-We thank the organisers of the 5th BioHackathon Germany, de.NBI & ELIXIR Germany, for hosting this event. This work was funded by the Federal Government of Germany and the county of North Rhine-Westphalia (de.NBI - the German Network for Bioinformatics Infrastructure); by the German Research Foundation (DFG) within the project "Establishment of the National Research Data Infrastructure (NFDI)" in the consortia FAIRagro (https://www.fairagro.net, project number 501899475) and DataPLANT (https://www.nfdi4plants.de, project number 442077441) and in Base4NFDI (https://base4nfdi.de, project numbers 521453681, 521460392, 521462155, 521463400, 521466146, 521471126, 521473512, 521474032, 521475185, 521476232); and by the DFG under Germany's Excellence Strategy – EXC 2048/1 – project ID 390686111 (CEPLAS, Cluster of Excellence on Plant Sciences).
+We thank the organisers of the 5th BioHackathon Germany, de.NBI & ELIXIR Germany, for hosting this event. We also thank all participants who contributed their experience, examples and feedback to the project.
+
+This work was funded by the Federal Government of Germany and the county of North Rhine-Westphalia (de.NBI - the German Network for Bioinformatics Infrastructure); by the German Research Foundation (DFG) within the project "Establishment of the National Research Data Infrastructure (NFDI)" in the consortia FAIRagro [@credits:FAIRagro] (project number 501899475) and DataPLANT [@credits:DataPLANT] (project number 442077441) and in Base4NFDI [@credits:Base4NFDI] (project numbers 521453681, 521460392, 521462155, 521463400, 521466146, 521471126, 521473512, 521474032, 521475185, 521476232); and by the DFG under Germany's Excellence Strategy – EXC 2048/1 – project ID 390686111 (CEPLAS, Cluster of Excellence on Plant Sciences).
 
 # References
 
