@@ -96,8 +96,6 @@ The project aimed to (1) agree on a common structure for impact pathways across 
 
 An impact pathway, also called a logic model or theory of change, describes how a service or activity is expected to bring about change. Its stages differ in how much the provider controls them: inputs, activities and outputs are within the provider's control, outcomes are within its influence, and impacts are beyond direct influence and depend on many other factors.
 
-An impact pathway describes an assumed contribution to change rather than proving a causal relationship. Observing an outcome after an activity does not by itself demonstrate that the activity caused it. This distinction is important when interpreting impact claims and selecting appropriate indicators and evidence.
-
 The ELIXIR Impact Toolkit [@citesAsAuthority:DeRuyck2023] provides guidance and training material for impact assessment in ELIXIR. It names nine impact areas, such as research efficiency, human capital, relationship capital and policy influence, and discusses the difference between claiming a contribution to an effect and attributing the effect to a single cause. The RI-PATHS guidebook [@citesAsAuthority:Griniece2020] introduces socio-economic impact assessment of research infrastructures for managers, funders and policy makers, describes typical pathways from infrastructure activities to wider effects, and helps with strategic choices such as when and why to assess impact.
 
 Both resources explain how to think about impact but leave the format of a single pathway open. In practice, pathways are written as slides, tables or narrative text, so indicators and evidence from one service cannot easily be found or reused for another.
