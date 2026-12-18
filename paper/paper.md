@@ -79,6 +79,10 @@ group: Project 09
 git_url: https://github.com/arendd/BHDE-2026-Impact-Pathways
 # Short author list for the footer (typically the first two authors):
 authors_short: Helena Schnitzer \emph{et al.}
+colorlinks: true
+citecolor: linky
+linkcolor: linky
+urlcolor: linky
 ---
 
 # Introduction
