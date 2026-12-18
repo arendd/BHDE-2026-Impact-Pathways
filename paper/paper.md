@@ -74,7 +74,7 @@ event: BH26DE
 biohackathon_name: "5th BioHackathon Germany"
 biohackathon_url: "https://www.denbi.de/"
 biohackathon_location: "Göttingen, Germany, 2026"
-group: Project XX
+group: Project 09
 # URL to project git repo --- should contain the actual paper.md:
 git_url: https://github.com/arendd/BHDE-2026-Impact-Pathways
 # Short author list for the footer (typically the first two authors):
@@ -88,7 +88,7 @@ As part of the 5th BioHackathon Germany (Göttingen, 7–11 December 2026), orga
 Research infrastructures provide repositories, databases, tools, training and community activities. Their impact is usually reported through key performance indicators (KPIs) such as participant numbers, downloads or citations.
 However, the link between these activities and changes in research practice, policy or society often remains implicit, and is described differently across infrastructures. This makes impact claims difficult to compare and reuse.
 
-Impact pathways make this chain explicit: inputs feed activities, activities produce outputs, outputs lead to outcomes for users and partners, and outcomes contribute to long-term impacts. Frameworks such as the ELIXIR Impact Toolkit [@usesMethodIn:DeRuyck2023] and the RI-PATHS guidebook [@usesMethodIn:Griniece2020] describe how to build such pathways. What is missing is a shared, machine-readable format in which pathways from different infrastructures can be collected, checked and reused.
+Impact pathways make this chain explicit: inputs feed activities, activities produce outputs, outputs lead to outcomes for users and partners, and outcomes contribute to long-term impacts. An impact pathway describes an assumed contribution to change rather than proving a causal relationship. Observing an outcome after an activity does not by itself demonstrate that the activity caused it. This distinction is important when interpreting impact claims and selecting appropriate indicators and evidence. Existing frameworks such as the ELIXIR Impact Toolkit [@usesMethodIn:DeRuyck2023] and the RI-PATHS guidebook [@usesMethodIn:Griniece2020] provide guidance on developing and interpreting such pathways. What is missing is a shared, machine-readable format in which pathways from different infrastructures can be collected, checked and reused.
 
 The project aimed to (1) agree on a common structure for impact pathways across infrastructures, (2) turn it into a schema and a template that people can fill in, (3) collect real examples from the participating communities, and (4) support people in writing their own pathways with an AI-guided interview. Contributions came from de.NBI, ELIXIR, several NFDI consortia (among them FAIRagro, NFDI4BioDiversity and DataPLANT), regional research data management initiatives and the Cluster of Excellence CEPLAS.
 
@@ -102,48 +102,35 @@ The ELIXIR Impact Toolkit [@citesAsAuthority:DeRuyck2023] provides guidance and 
 
 Both resources explain how to think about impact but leave the format of a single pathway open. In practice, pathways are written as slides, tables or narrative text, so indicators and evidence from one service cannot easily be found or reused for another.
 
-# Approach and Methods
-## Project Design and Development Process 
+# Project Design and Development Process 
 
 Before the hackathon, the project leads drafted a first schema and filled it for three illustrative cases: a regular training course, a research data repository and a community working group. Walking the same chain through these cases showed two challenges, which the week was meant to test with real examples. Not all services and activities are alike: a course is held once or on a schedule, while a repository runs continuously, so impact is measured either at a fixed date or as a time series. Outputs take different forms: they change people, create digital artifacts or build relationships.
 
-This first draft was handed to participants as an Excel template at the start of the week and refined during the project. Nine people contributed to the project, bringing examples and experience from different research infrastructures, NFDI consortia, regional initiatives and scientific communities.
-
-Participants filled the template with examples from their own work. Each filled template was converted to YAML, checked against the schema and discussed with its authors. The examples were also reviewed together with the respective contributors to clarify their content and the relationship between entries. Problems found in the examples led directly to changes in the schema, for example, identifiers for every entry and an explicit link between indicators and evidence. Every change that made older files invalid came with a migration script, so earlier examples stayed valid.
-
-This iterative process allowed the schema to be tested and refined using practical use cases rather than relying exclusively on the initial illustrative examples.
+This first draft was handed to participants as an Excel template at the start of the week and refined during the project. Every participant contributed to the project, bringing examples and experience from different research infrastructures, NFDI consortia, regional initiatives and scientific communities. They filled the template, which was converted to YAML, checked against the schema and discussed with its authors. The examples were also reviewed together with the respective contributors to clarify their content and the relationship between entries. Problems found in the examples led directly to changes in the schema, for example, identifiers for every entry and an explicit link between indicators and evidence. Every change that made older files invalid came with a migration script, so earlier examples stayed valid. This iterative process allowed the schema to be tested and refined using practical use cases rather than relying exclusively on the initial illustrative examples.
 
 In parallel, we developed the interview guide as an AI skill, a folder of instructions, reference files and scripts that a large language model loads when someone asks for help with an impact pathway.
 
+# Results
+
 ## Impact Pathway Model and Schema Design
 
-A pathway file has three blocks. `service_activity_metadata` describes the service or activity: title, category, type, description, target audience, and identifier, language and licence of the entry itself. `assessment_context` records the infrastructure, research domain, the purpose of the assessment, its timing (before, during or after the service or activity), the key actors and the stakeholder groups. `pathway` holds the five stages, each as a list of entries (Figure 1).
+A pathway file has three major blocks. `service_activity_metadata` describes the service or activity and contains basic information like the type or the target audience of a service or activity. `assessment_context` describes the purpose of the assessment. `pathway` holds the five stages, each as a list of entries (see Figure 1).
+
+Every stage needs at least one entry, so each example covers the whole chain. Entries are linked to the next stage with `contributes_to`; without a link, an entry counts as contributing to every entry of the next stage. To capture the different rhythms, `category` is chosen first and `type` must belong to it. Each of the 24 types is assigned a fixed frequnecy (one-off, recurring or continuous), which is defined in the value list and does not need to be entered by users. For example, `regular_training_course` is recurring, `community_event` is one-off and `repository` is continuous. For the different forms of output, each output lists one or more `output_kinds`: people, artifacts or relationships. For outcomes and impacts, the schema also provides an optional field to assign them to one of the nine ELIXIR impact areas.
 
 ![The impact pathway schema at a glance. Required fields are shown in bold. Every entry on a stage also has an `id`, and `contributes_to` links it to entries of the next stage.](figures/schema_overview.png)
 
-Every stage needs at least one entry, so each example covers the whole chain. Entries are linked to the next stage with `contributes_to`; without a link, an entry counts as contributing to every entry of the next stage.
-
-Both challenges are built into the schema. To capture the different rhythms, `category` is chosen first and `type` must belong to it. Each of the 24 types is assigned a fixed frequnecy (one-off, recurring or continuous), which is defined in the value list and does not need to be entered by users. For example, `regular_training_course` is recurring, `community_event` is one-off and `repository` is continuous. For the different forms of output, each output lists one or more `output_kinds`: people, artifacts or relationships. For outcomes and impacts, the schema also provides an optional field to assign them to one of the nine ELIXIR impact areas.
-
-The complete list of fields with their descriptions and allowed values is available in the README of the skill repository [@citesAsRecommendedReading:ImpactPathwayInterview2026].
-
 ## Indicators and Evidence
 
-Indicators and evidence are shared objects that can appear on activities, outputs, outcomes and impacts. Both are optional, so that pathways in an early state still fit, but the interview asks for them actively.
+Indicators and evidence are shared objects that can appear on activities, outputs, outcomes and impacts (see Figure 1). Both are optional, so that pathways in an early state still fit, but the interview asks for them actively. The distinction between indicators and evidence helps to make clear what is being measured and what information supports an assessment. However, the presence of an indicator or evidence does not in itself demonstrate that an outcome or impact has been achieved. 
 
-An **indicator** has an identifier, a name, a type (quantitative or qualitative), an optional unit, its limitations and an optional reference to an indicator catalogue. One indicator measures exactly one value in one unit. This rule came from the examples: combined indicators such as "number of participants and satisfaction" could not be linked to evidence in a clear way and were split.
+An **indicator** could be quantitative or qualitative and measures exactly one value in one unit. This rule came from the examples: combined indicators such as "number of participants and satisfaction" could not be linked to evidence in a clear way and were split.
 
-An **evidence** entry describes what shows the change: its type (for example, statistics, survey result, case study or testimonial), a link, the data source, how the data is collected, whether it already exists or still has to be collected, the effort of collecting it and its limitations. With `indicator_ref`, evidence points to the indicators of the same entry it supplies data for. Evidence without such a reference stands on its own, for example, a case study on an outcome without indicators.
+An **evidence** entry describes what shows the change and contains attribute like source of the data and and how it is collected. With `indicator_ref`, evidence points to the indicators of the same entry it supplies data for. Evidence without such a reference stands on its own, for example, a case study on an outcome without indicators.
 
 Limitations appear on both objects: on the indicator for what it cannot capture, and on the evidence for weaknesses of the data such as self-reporting or low response rates.
 
-The distinction between indicators and evidence helps to make clear what is being measured and what information supports an assessment. However, the presence of an indicator or evidence does not in itself demonstrate that an outcome or impact has been achieved. 
-
-# Results
-
-## Impact Pathway Schema
-
-The resulting schema has 58 fields: 20 are always required, 4 are required once their parent object is listed (for example, the name of an indicator), and 34 are optional. It is available as a machine-readable JSON file and as a human-readable reference with a one-line description for every field, type and allowed value.
+The complete list of fields with their descriptions and allowed values is available in the README of the skill repository [@citesAsRecommendedReading:ImpactPathwayInterview2026]. The resulting schema has 58 fields: 20 are always required, 4 are required once their parent object is listed (for example, the name of an indicator), and 34 are optional. It is available as a machine-readable JSON file and as a human-readable reference with a one-line description for every field, type and allowed value.
 
 ## Template and Validation Scripts
 
@@ -152,6 +139,8 @@ An Excel template lets people fill in a pathway without knowing YAML. Python scr
 ## Impact Pathway Examples
 
 Nine impact pathways were collected and are valid against the schema. They cover five of the eight categories and all three rhythms. Together they hold 143 indicators and 152 pieces of evidence. 128 of the 152 evidence entries point to a specific indicator. The examples are (category and type in brackets):
+
+## TODO FÜR ALLE : BITTE NUTZT DEN PATHWAY EDITOR UND PRÜFT NOCHMAL ALLE EURE PATHWAYS AUF FEHLER ODER FEHLENDE ATTRIBUTE ODER WAS AUCH IMMER. AM ENDE AKTUALISIERTE ICH DANN NOCHMAL DEN EDITOR UND DIE ZAHLEN HIER:
 
 - BioHackathon Germany 2026 (community engagement: community event)
 - Adoption of a research data policy (coordination and policy: policy engagement)
@@ -167,17 +156,17 @@ The examples give a first picture of how pathways are written in practice. Of 33
 
 ## AI-guided Interview
 
-The Claude skill `impact-pathway-interview` [@citesAsRecommendedReading:ImpactPathwayInterview2026] interviews a person about their service or activity and builds a pathway from input to impact. It asks one question at a time, explains each field in plain words, offers allowed values and its own suggestions as a numbered checklist with a machine-readable block that chat clients can render as checkboxes, and suggests indicators and evidence based on the collected examples, naming the example each suggestion comes from. The skill can also check a filled template or YAML file, or start from a desired impact and look for services that could achieve it.
+The developed`impact-pathway-interview` [@citesAsRecommendedReading:ImpactPathwayInterview2026] skill for AI agents can interview a person about their service or activity and builds a pathway from input to impact. It provide several flows like finding dedicated indicators for provides services or suggestions concrete activities for a specific impact that should be reached. It asks one question at a time, explains each field in plain words, offers allowed values and its own suggestions as a numbered checklist with a machine-readable block that chat clients can render as checkboxes, and suggests indicators and evidence based on the collected examples, naming the example each suggestion comes from. The skill can also check a filled template or YAML file, or start from a desired impact and look for services that could achieve it.
 
 ## Interactive Editor
 
-To further improve ease of use when working with impact pathways, an interactive editor was developed to view and edit impact pathways (Figure 2) [@citesAsRecommendedReading:ImpactPathwayEditor2026]. Entries can be added and linked directly in the graph, while their fields, indicators and evidence can be edited in a side panel. The editor can import and export graphs as YAML files based on the developed schema and includes migrations for updating old YAML files that were created with previous schema versions. It also validates the impact pathway against the schema and displays errors, warnings and hints in a *Check* tab (Figure 3), which allows the user to navigate to the source of an issue by clicking on the respective message. The graph visualisation can be exported in PNG or SVG format. The curated example cases from the BioHackathon are available in the editor as well and can be loaded from the *Examples…* menu at the top.
+To further improve ease of use when working with impact pathways, an interactive editor was developed to view and edit impact pathways (Figure 2) [@citesAsRecommendedReading:ImpactPathwayEditor2026]. Entries can be added and linked directly in the graph, while their fields, indicators and evidence can be edited in a side panel. The editor can import and export graphs as YAML files based on the developed schema and includes migrations for updating old YAML files that were created with previous schema versions. It also validates the impact pathway against the schema and displays errors, warnings and hints in a *Check* tab (Figure 3), which allows the user to navigate to the source of an issue by clicking on the respective message. The graph visualisation can be exported in PNG or SVG format. The curated example cases from the BioHackathon are available in the editor as well and can be loaded from the *Examples…* menu at the top. A built-in user guide, opened with the *Help* button in the toolbar, gives a quick start, explains what an impact pathway is and how to avoid common mix-ups (for example, between outputs and outcomes or between indicators and evidence), and describes every field with its allowed values. Its field reference is generated from the schema, so it stays in line with the skill, and the guide also works offline. In addition, a *?* next to each field shows its description and the meaning of its allowed values.
 
-![The Impact Pathway Editor with the summer school example. The graph shows the five stages from inputs to impacts; the selected impact is edited in the side panel on the right.](figures/editor_overview.png)
+![The Impact Pathway Editor with the summer school example. The graph shows the five stages from inputs to impacts; on the right, the *Overview* tab holds the basic information of the service or activity, with a *?* next to each field for its description.](figures/editor_overview.png)
 
-The editor also comes with a built-in LLM assistant which has the skill pre-loaded and can interact with the impact pathway in the editor in real time via tool calls (Figure 3), allowing users to create, review or improve impact pathways through a combination of LLM-assisted and manual interactions. Users can configure the LLM provider, model, maximum response length and thinking behavior. A deployment of the editor is hosted in the de.NBI Cloud [@linksTo:ImpactPathwayEditorDeNBI], with the de.NBI inference API [@linksTo:DeNBILLM] as the pre-configured LLM provider. Users can also provide their own API key for Anthropic or the GWDG Academic Cloud, use a local model via Ollama or LM Studio, or connect any other OpenAI-compatible LLM server. For users who prefer to interact with an LLM outside of the editor, a Copy & Paste mode is available. It copies the skill and the current impact pathway to the clipboard, to be pasted into an external LLM interface, and instructs the model there to include a YAML representation of the impact pathway in its response. The user can then paste the response back into the editor, which parses the YAML and updates the view.
+The editor also comes with a built-in LLM assistant which has the skill pre-loaded and can interact with the impact pathway in the editor in real time via tool calls, allowing users to create, review or improve impact pathways through a combination of LLM-assisted and manual interactions. Users can configure the LLM provider, model, maximum response length and thinking behavior. A deployment of the editor is hosted in the de.NBI Cloud [@linksTo:ImpactPathwayEditorDeNBI], with the de.NBI inference API [@linksTo:DeNBILLM] as the pre-configured LLM provider. Users can also provide their own API key for Anthropic or the GWDG Academic Cloud, use a local model via Ollama or LM Studio, or connect any other OpenAI-compatible LLM server. For users who prefer to interact with an LLM outside of the editor, a Copy & Paste mode is available (Figure 3). It copies the skill and the current impact pathway to the clipboard, to be pasted into an external LLM interface, and instructs the model there to include a YAML representation of the impact pathway in its response. The user can then paste the response back into the editor, which parses the YAML and updates the view.
 
-![Check tab and assistant of the Impact Pathway Editor. Left: errors, warnings and hints from validating the pathway. Right: the assistant offers outputs from the collected examples as options and adds the selected one to the graph via a tool call.](figures/editor_check_assistant.png)
+![Check tab and assistant of the Impact Pathway Editor. Left: errors, warnings and hints from validating a pathway. Right: the Copy & Paste mode of the assistant, which works with any chat interface and needs no API key.](figures/editor_check_assistant.png)
 
 In addition to the the hosted deployment, users can also self-host the editor or run it offline on their local computer without a backend. The repository of the editor [@citesAsRecommendedReading:ImpactPathwayEditor2026] generates on every release a Docker image, which can be configured with a custom LLM backend, and a fully self-contained HTML file, which can be downloaded and opened locally without any external dependencies. In the latter case, users need to provide an API key or a local model, or use the Copy & Paste mode. The latest release can also be used online without a provided assistant on GitHub Pages [@linksTo:ImpactPathwayEditorPages].
 
